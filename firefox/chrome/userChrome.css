@@ -30,30 +30,42 @@
 
 /* ---- 1b. Theme colors (noirblaze-oxide, from Firefox Color) ----
    Same values the Firefox Color extension applies (verified against
-   LightweightThemeConsumer.sys.mjs in Firefox 160). With these baked in,
+   LightweightThemeConsumer.sys.mjs in Firefox 160/161). With these baked in,
    this stylesheet is fully self-contained — the extension is optional. */
 :root {
   --lwt-accent-color: #070e11 !important; /* frame: tab strip */
   --lwt-text-color: #f5f5f5 !important; /* tab strip text */
+  /* Firefox only wires --toolbox-* to --lwt-accent-color / --lwt-text-color
+     under :root[lwtheme]; on the System theme (default-theme@mozilla.org)
+     they fall back to GTK ActiveCaption / -moz-headerbar (gray tab strip). */
+  --toolbox-background-color: #070e11 !important;
+  --toolbox-background-color-inactive: #070e11 !important;
+  --toolbox-text-color: #f5f5f5 !important;
+  --toolbox-text-color-inactive: #f5f5f5 !important;
   --lwt-tab-text: #d5d5d5 !important; /* inactive tab text */
   --lwt-tab-line-color: #00d992 !important; /* selected tab line */
   --tab-line-color: #00d992 !important;
-  /* Firefox 160 wires the selected-tab outline to the theme color only when
-     an lwtheme is active (:root[lwtheme]); set the consumer token directly
-     so the green line survives without the Firefox Color extension. */
+  /* Firefox 160+ wires the selected-tab outline and attention dot color to the
+     theme only when an lwtheme is active (:root[lwtheme]); set the consumer
+     tokens directly so they survive on the System theme without Firefox Color. */
   --tab-border-color-selected: #00d992 !important;
-  --tab-loading-fill: #00d992 !important; /* loading spinner */
+  --color-accent-attention: #54ffbd !important; /* pinned-tab attention dots */
+  --tab-attention-dot-color: #54ffbd !important;
+  --tab-loading-fill: #00d992 !important; /* loading spinner (<=160) */
+  --tab-icon-fill-loading: #00d992 !important; /* loading spinner (161+) */
   --toolbar-bgcolor: #121b1d !important; /* nav bar */
   --toolbar-background-color: #121b1d !important;
   --toolbar-color: #f5f5f5 !important;
   --toolbar-text-color: #f5f5f5 !important;
   --toolbar-field-background-color: #3a4649 !important; /* urlbar */
+  --toolbar-field-background-color-focus: #3a4649 !important;
   --toolbar-field-text-color: #ffffff !important;
+  --toolbar-field-text-color-focus: #ffffff !important;
   --panel-background-color: #121b1d !important; /* menus & panels */
   --panel-text-color: #f5f5f5 !important;
   --background-color-box: #3a4649 !important;   /* urlbar card surface (default is warm gray) */
   --input-background-color: #3a4649 !important; /* urlbar input + autocomplete dropdown */
-  --tab-background-color: #070e11 !important;
+  --tab-background-color: transparent !important;
   --tab-background-color-selected: #121b1d !important;
   --tab-background-color-hover: #3a4649 !important;
 }
