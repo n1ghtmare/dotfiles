@@ -6,7 +6,17 @@ local m = {}
 vim.keymap.set("x", "<leader>p", [["_dP]], { silent = true })
 
 -- Basic
-vim.keymap.set("n", "_", ":nohl<CR>", { silent = true, desc = "Clear search results" })
+-- vim.keymap.set("n", "_", ":nohl<CR>", { silent = true, desc = "Clear search results" })
+-- Same as Neovim 0.13's default <C-l> (which is remapped below for split navigation):
+-- clear search highlights, update diffs, remove multicursors, redraw
+vim.keymap.set(
+    "n",
+    "_",
+    "<Cmd>nohlsearch<Bar>diffupdate"
+        .. "<Bar>call nvim_buf_clear_namespace(0, nvim_create_namespace('nvim.multicursor'), 0, -1)"
+        .. "<Bar>normal! <C-L><CR>",
+    { desc = "Clear search, multicursors, update diffs, redraw" }
+)
 
 -- Move line up and down and set the formatting correctly
 vim.keymap.set("n", "<A-j>", ":move .+1<CR>==", { silent = true })
@@ -44,7 +54,12 @@ vim.keymap.set(
 -- vim.keymap.set("n", "<C-e>", "<cmd>Pick grep_live<CR>", { desc = "Search with grep (contents of files) [Ctrl-e]" })
 -- vim.keymap.set("n", "<C-b>", "<cmd>Pick buffers<CR>", { desc = "Find [b]uffers [Ctrl-b]" })
 vim.keymap.set("n", "<C-b>", "<cmd>Pick my_buffers<CR>", { silent = true, desc = "Find [b]uffers [Ctrl-b]" })
-vim.keymap.set("n", "<leader>ds", "<cmd>Pick lsp scope='document_symbol'<CR>", { silent = true, desc = "Search [d]ocument [s]ymbols" })
+vim.keymap.set(
+    "n",
+    "<leader>ds",
+    "<cmd>Pick lsp scope='document_symbol'<CR>",
+    { silent = true, desc = "Search [d]ocument [s]ymbols" }
+)
 vim.keymap.set("n", "<leader>hp", "<cmd>Pick help<CR>", { silent = true, desc = "Search [h]el[p]" })
 vim.keymap.set("n", "<leader>mk", "<cmd>Pick marks<CR>", { silent = true, desc = "Search [m]ar[k]s" })
 
@@ -63,7 +78,12 @@ vim.keymap.set("n", "N", "Nzzzv", { silent = true })
 vim.keymap.set("n", "<leader>td", "<cmd>TodoQuickFix<CR>", { silent = true })
 
 -- Copy file path to clipboard
-vim.keymap.set("n", "<leader>cfp", ":lua CopyCurrentFilePath()<CR>", { silent = true, desc = "Copy current file path to clipboard" })
+vim.keymap.set(
+    "n",
+    "<leader>cfp",
+    ":lua CopyCurrentFilePath()<CR>",
+    { silent = true, desc = "Copy current file path to clipboard" }
+)
 
 -- Treesitter incremental selection
 vim.keymap.set("n", "<A-o>", "van", { remap = true, desc = "Init treesitter selection" })
@@ -182,7 +202,12 @@ function m.lsp_keybindings_for_buffer(bufnr)
     vim.keymap.set("n", "[d", "<cmd>lua vim.diagnostic.goto_prev()<CR>", { buffer = bufnr, silent = true })
     vim.keymap.set("n", "]d", "<cmd>lua vim.diagnostic.goto_next()<CR>", { buffer = bufnr, silent = true })
     vim.keymap.set("n", "<leader>q", "<cmd>Pick diagnostic<CR>", { buffer = bufnr, silent = true })
-    vim.keymap.set("n", "<leader>ff", "<cmd>lua vim.lsp.buf.format { async = true }<CR>", { buffer = bufnr, silent = true })
+    vim.keymap.set(
+        "n",
+        "<leader>ff",
+        "<cmd>lua vim.lsp.buf.format { async = true }<CR>",
+        { buffer = bufnr, silent = true }
+    )
 
     -- Toggle Inlay Hints
     vim.keymap.set("n", "<leader>ih", "<cmd>lua LspInlayHintsToggle(" .. bufnr .. ")<CR>", {

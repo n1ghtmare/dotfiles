@@ -148,3 +148,7 @@ cd() {
 alias ll="eza -lhg --git --group-directories-first"
 alias ..="cd .."
 alias grep="grep --color=auto"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/ddimitrov/.local/bin:$PATH"
