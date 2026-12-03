@@ -43,12 +43,10 @@ DENO_BIN="$DENO_HOME/bin"
 PYENV_BIN="$PYENV_ROOT/bin"
 PNPM_BIN="$PNPM_HOME/bin"
 LOCAL_BIN="$HOME/.local/bin"
-OPENCODE_BIN="$HOME/.opencode/bin"
 
 # Prepend bin dirs to PATH
 path=(
   $LOCAL_BIN
-  $OPENCODE_BIN
   $DENO_BIN
   $PNPM_BIN
   $GOBIN
