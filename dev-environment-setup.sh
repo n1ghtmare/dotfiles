@@ -80,6 +80,25 @@ link "$dotfiles_path/starship/starship.toml" "$HOME/.config/starship.toml"
 printf '\n=> Setting up ytfzf\n'
 link "$dotfiles_path/ytfzf" "$HOME/.config/ytfzf"
 
+# firefox (square UI + theme colors; applied per-profile, discovered from profiles.ini)
+# -------------------------------
+printf '\n=> Setting up firefox\n'
+firefox_ini=$HOME/.mozilla/firefox/profiles.ini
+if [[ -f "$firefox_ini" ]]; then
+    firefox_profile=$(awk -F= '/^\[Install/{inst=1} inst && /^Default=/{print $2; exit}' "$firefox_ini")
+    if [[ -z $firefox_profile ]]; then
+        # Older profiles.ini without an [Install] section
+        firefox_profile=$(ls -d $HOME/.mozilla/firefox/*.default-release 2>/dev/null | head -1)
+        firefox_profile=${firefox_profile##*/}
+    fi
+    profile_dir=$HOME/.mozilla/firefox/$firefox_profile
+    link "$dotfiles_path/firefox/chrome" "$profile_dir/chrome"
+    link "$dotfiles_path/firefox/user.js" "$profile_dir/user.js"
+    printf '=> Applied to profile %s (restart Firefox if it is running)\n' "$firefox_profile"
+else
+    printf '=> No Firefox profiles found - launch Firefox once, then re-run this script\n'
+fi
+
 # zsh
 # -------------------------------
 printf '\n=> Setting up zsh\n'

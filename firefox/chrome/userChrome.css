@@ -1,0 +1,141 @@
+/* ============================================================
+   userChrome.css — square UI (Firefox 160)
+   Colors are NOT touched: Firefox Color keeps providing them.
+   Sections: 1 tokens · 2 tabs · 3 popups/menus · 4 tooltips
+             5 address bar · 6 buttons
+   ============================================================ */
+
+/* ---- 1. Design tokens: kill rounding at the source ---- */
+:root {
+  /* general corner tokens (menu items, buttons, cards, dialogs…) */
+  --border-radius-xsmall: 0 !important;
+  --border-radius-small: 0 !important;
+  --border-radius-medium: 0 !important;
+  --border-radius-large: 0 !important;
+  --border-radius-xlarge: 0 !important;
+
+  /* component-specific tokens */
+  --tab-border-radius: 0 !important;
+  --panel-border-radius: 0 !important;
+  --menuitem-border-radius: 0 !important;
+  --panel-menuitem-border-radius: 0 !important;
+  --button-border-radius: 0 !important;
+  --urlbar-border-radius: 0 !important;
+  --urlbarview-border-radius: 0 !important;
+  --urlbar-background-border-radius: 0 !important;
+
+  /* NOTE: --border-radius-circle intentionally kept — avatars,
+     pill switches and circular hover dots stay round. */
+}
+
+/* ---- 1b. Theme colors (noirblaze-oxide, from Firefox Color) ----
+   Same values the Firefox Color extension applies (verified against
+   LightweightThemeConsumer.sys.mjs in Firefox 160). With these baked in,
+   this stylesheet is fully self-contained — the extension is optional. */
+:root {
+  --lwt-accent-color: #070e11 !important; /* frame: tab strip */
+  --lwt-text-color: #f5f5f5 !important; /* tab strip text */
+  --lwt-tab-text: #d5d5d5 !important; /* inactive tab text */
+  --lwt-tab-line-color: #00d992 !important; /* selected tab line */
+  --tab-line-color: #00d992 !important;
+  /* Firefox 160 wires the selected-tab outline to the theme color only when
+     an lwtheme is active (:root[lwtheme]); set the consumer token directly
+     so the green line survives without the Firefox Color extension. */
+  --tab-border-color-selected: #00d992 !important;
+  --tab-loading-fill: #00d992 !important; /* loading spinner */
+  --toolbar-bgcolor: #121b1d !important; /* nav bar */
+  --toolbar-background-color: #121b1d !important;
+  --toolbar-color: #f5f5f5 !important;
+  --toolbar-text-color: #f5f5f5 !important;
+  --toolbar-field-background-color: #3a4649 !important; /* urlbar */
+  --toolbar-field-text-color: #ffffff !important;
+  --panel-background-color: #121b1d !important; /* menus & panels */
+  --panel-text-color: #f5f5f5 !important;
+  --background-color-box: #3a4649 !important;   /* urlbar card surface (default is warm gray) */
+  --input-background-color: #3a4649 !important; /* urlbar input + autocomplete dropdown */
+  --tab-background-color: #070e11 !important;
+  --tab-background-color-selected: #121b1d !important;
+  --tab-background-color-hover: #3a4649 !important;
+}
+
+/* ---- 2. Tabs ---- */
+.tab-background,
+#tabbrowser-tabs tab-split-view-wrapper {
+  border-radius: 0 !important;
+}
+
+/* No separator line between the tab strip and the address bar row.
+   (The hide-it rule is skipped when the system theme is dark, so kill the
+   border directly.) */
+#nav-bar {
+  border-top: none !important;
+}
+
+/* ---- 3. Popups & menus (context menu, ☰ menu, panels, dropdowns) ---- */
+menupopup,
+panel {
+  border-radius: 0 !important;
+  /* Firefox defines these ON the popup element (not inherited from :root),
+     so the theme colors must be set here too — otherwise popups fall back
+     to GTK system colors (warm gray) when Firefox Color is off. */
+  --panel-background-color: #121b1d !important;
+  --panel-text-color: #f5f5f5 !important;
+  --panel-border-radius: 0 !important;
+}
+menupopup::part(content),
+panel::part(content) {
+  border-radius: 0 !important;
+}
+menu,
+menuitem,
+menucaption {
+  border-radius: 0 !important;
+}
+
+/* ---- 4. Tooltips ----
+   Firefox hands these to GTK on Linux (that's why they're rounded);
+   take them back and paint them like the rest of the UI. */
+tooltip {
+  appearance: none !important;
+  background-color: #121b1d !important;
+  color: #f5f5f5 !important;
+  border: 1px solid color-mix(in srgb, #00d992 35%, transparent) !important;
+  border-radius: 0 !important;
+}
+
+/* ---- 5. Address bar & search bar ---- */
+#urlbar-background,
+#urlbar .urlbar-input-container,
+.urlbarView,
+#searchbar {
+  border-radius: 0 !important;
+}
+
+/* The autocomplete dropdown paints from vars that are only themed when the
+   Firefox Color extension is active (its lwtheme attributes gate the rules).
+   Paint the surfaces directly so the look doesn't depend on the extension:
+   input = theme field gray, dropdown = theme popup teal. */
+.urlbar-background {
+  background-color: #3a4649 !important;
+}
+.urlbarView-background {
+  background-color: #121b1d !important;
+}
+
+/* Row highlight: the defaults are light grays; use the theme's field gray
+   (same value as tab hover) so highlighted rows stay on-palette. */
+* {
+  --urlbarview-background-color-hover: #3a4649 !important;
+  --urlbarview-background-color-selected: #3a4649 !important;
+}
+.urlbarView-row:is(:hover, [selected]) {
+  background-color: #3a4649 !important;
+}
+
+/* ---- 6. Buttons (toolbars, notifications, dialogs, panels) ---- */
+toolbarbutton,
+button,
+.notification-button,
+.panel-footer button {
+  border-radius: 0 !important;
+}
