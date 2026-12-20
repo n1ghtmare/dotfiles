@@ -83,6 +83,31 @@
   border-top: none !important;
 }
 
+/* Tab groups. Firefox 162 forces the "Nova" style on (browser.nova.enabled
+   is a locked pref). Nova draws group labels as pills, with a radius based on
+   the label size instead of --tab-border-radius, so the token override above
+   doesn't reach them. */
+.tab-group-label,
+.tab-group-label-hover-highlight,
+.tab-group-line,
+.tab-group-label-container::after,
+.tab-group-overflow-count-container::after {
+  border-radius: 0 !important;
+}
+
+/* Gap before the first (pinned) tab: Firefox's 40px "pre-tabs" titlebar drag
+   spacer. It is only hidden when the window is maximized, and niri reports
+   tiled windows as sizemode="normal", so it shows on tiled windows. */
+.titlebar-spacer[type="pre-tabs"] {
+  display: none !important;
+}
+/* ...but keep a small gap so the first tab doesn't touch the window edge.
+   Set on the tab strip, not the pinned container, so it also applies when
+   there are no pinned tabs. */
+#tabbrowser-tabs[orient="horizontal"] {
+  margin-inline-start: 4px !important;
+}
+
 /* ---- 3. Popups & menus (context menu, ☰ menu, panels, dropdowns) ---- */
 menupopup,
 panel {
