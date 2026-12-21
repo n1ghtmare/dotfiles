@@ -46,9 +46,8 @@ vim.fn.matchadd("ColorColumn", "\\%121v")
 
 -- Highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
-    pattern = "*",
     callback = function(_)
-        vim.highlight.on_yank({ higroup = "DiagnosticWarn", timeout = 150 })
+        vim.hl.hl_op({ higroup = "DiagnosticWarn", timeout = 150 })
     end,
 })
 

@@ -15,7 +15,7 @@
   "mason.nvim": { "branch": "main", "commit": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d" },
   "mini.nvim": { "branch": "stable", "commit": "f611abdd2ce4fc5851ff971b914848c98054fe46" },
   "nvim-colorizer.lua": { "branch": "master", "commit": "72a05f62c52241bc7441c820eb53946f92b2e6a4" },
-  "nvim-lspconfig": { "branch": "master", "commit": "6658acf2ccc5234cc779207df69e0c82abb6b5f4" },
+  "nvim-lspconfig": { "branch": "master", "commit": "69e09c3172550c5c345ebdde6e57e9967733c0d9" },
   "nvim-noirbuddy": { "branch": "master", "commit": "a80a564008ad73c9925bba87c4680859394bcddf" },
   "nvim-startled": { "branch": "master", "commit": "b63f45d4a04ec16c158a1cf3e34f786a49ffc749" },
   "nvim-treesitter": { "branch": "main", "commit": "ac130d8d0b6bbcd7e1bb77c350790739557b224b" },
